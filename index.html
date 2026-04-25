@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">Dr. Ademir Guedes Jr - Guedes Odontologia</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root { --primary-gold: #D4AF37; --primary-gold-hover: #C19A2E; --glass-bg: rgba(255, 255, 255, 0.1); --glass-border: rgba(255, 255, 255, 0.2); --text-white: #ffffff; --text-gray: #cccccc; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Montserrat', sans-serif; background-color: #000; color: var(--text-white); min-height: 100vh; display: flex; justify-content: center; align-items: flex-start; padding: 40px 20px; overflow-x: hidden; }
+        .bg-fixed { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background-image: url('https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2070&auto=format&fit=crop'); background-size: cover; background-position: center; z-index: -2; opacity: 0.4; }
+        .bg-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(4px); z-index: -1; }
+        .card { width: 100%; max-width: 400px; background: var(--glass-bg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid var(--glass-border); border-radius: 40px; padding: 40px 30px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); animation: fadeInCard 0.8s ease-out forwards; }
+        @keyframes fadeInCard { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .profile { text-align: center; margin-bottom: 30px; }
+        .profile-img-container { width: 120px; height: 120px; margin: 0 auto 20px; position: relative; border-radius: 50%; padding: 5px; border: 3px solid var(--primary-gold); }
+        .profile-img-container img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+        .profile h1 { font-size: 1.4rem; font-weight: 700; margin-bottom: 5px; }
+        .profile h2 { color: var(--primary-gold); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 3px; font-weight: 600; margin-bottom: 15px; }
+        .profile p { font-size: 0.85rem; color: var(--text-gray); font-style: italic; }
+        .action-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 25px; }
+        .action-btn { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 15px; text-decoration: none; color: var(--text-white); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; transition: all 0.3s ease; }
+        .action-btn:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-3px); }
+        .action-btn i { font-size: 1.2rem; background: rgba(255, 255, 255, 0.1); width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .btn-whatsapp i { color: #25D366; }
+        .btn-maps i { color: #34A853; }
+        .btn-email i { color: #EA4335; }
+        .btn-web i { color: var(--primary-gold); }
+        .save-btn { width: 100%; background: var(--primary-gold); color: #000; border: none; border-radius: 18px; padding: 18px; font-weight: 700; font-size: 0.9rem; letter-spacing: 1.5px; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer; transition: all 0.3s ease; margin-bottom: 30px; }
+        .featured-card { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 20px; overflow: hidden; margin-bottom: 30px; }
+        .featured-header { padding: 10px 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); text-align: center; }
+        .featured-header h3 { font-size: 0.6rem; text-transform: uppercase; color: var(--primary-gold); letter-spacing: 2px; }
+        .featured-body { padding: 20px; display: flex; align-items: center; justify-content: center; background: #fff; }
+        .featured-body img { max-width: 180px; height: auto; }
+        .footer { text-align: center; }
+        .social-links { display: flex; justify-content: center; gap: 25px; margin-bottom: 25px; }
+        .social-links a { color: #888; font-size: 1.4rem; transition: 0.3s; }
+        .social-links a:hover { color: var(--primary-gold); }
+        .copyright { opacity: 0.3; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <div class="bg-fixed"></div>
+    <div class="bg-overlay"></div>
+
+    <div class="card">
+        <div class="profile">
+            <div class="profile-img-container">
+                <img id="el-foto" src="" alt="Dr. Ademir">
+            </div>
+            <h1 id="el-nome">Dr. Ademir Guedes Jr</h1>
+            <h2 id="el-cargo">Implantodontia</h2>
+            <p id="el-bio">"Seu sorriso merece excelência"</p>
+        </div>
+
+        <div class="action-grid">
+            <a id="link-whatsapp" href="#" target="_blank" class="action-btn btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <a id="link-maps" href="#" target="_blank" class="action-btn btn-maps">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Localização</span>
+            </a>
+            <a id="link-email" href="#" class="action-btn btn-email">
+                <i class="fa-regular fa-envelope"></i>
+                <span>E-mail</span>
+            </a>
+            <a id="link-web" href="#" target="_blank" class="action-btn btn-web">
+                <i class="fa-solid fa-globe"></i>
+                <span>Site</span>
+            </a>
+        </div>
+
+        <button class="save-btn" id="saveContact">
+            <i class="fa-solid fa-user-plus"></i>
+            SALVAR NA AGENDA
+        </button>
+
+        <div class="featured-card">
+            <div class="featured-header">
+                <h3 id="el-prop-titulo">Guedes Odontologia</h3>
+            </div>
+            <div class="featured-body">
+                <img id="el-prop-foto" src="" alt="Logo Guedes Odontologia">
+            </div>
+        </div>
+
+        <footer class="footer">
+            <div class="social-links">
+                <a id="link-instagram" target="_blank" href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a id="link-facebook" target="_blank" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+            </div>
+            <div class="copyright">
+                <span id="el-empresa">Guedes Odontologia</span> © 2026
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const CONFIG = {
+            nome: "Dr. Ademir Guedes Jr",
+            cargo: "Implantodontia",
+            bio: "Seu sorriso merece excelência",
+            empresa: "Guedes Odontologia",
+            whatsapp: "5591982410080",
+            email: "ricardo@luxrealestate.com.br", // Altere para o email do Dr. Ademir
+            site: "https://startling-cocada-9e96a1.netlify.app",
+            // LINK DO MAPS PARA TV. SÃO ROQUE, 827 - ICOARACI
+            maps: "https://www.google.com/maps/search/?api=1&query=Guedes+Odontologia+Tv+São+Roque+827+Icoaraci+Belem",
+            instagram: "https://www.instagram.com/guedesodontologiaa/",
+            facebook: "#",
+            fotoPerfil: "https://i.postimg.cc/7LL06n2n/Ademir.jpg",
+            imovelFoto: "https://i.postimg.cc/JhS0ZyP1/logo.jpg",
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('el-foto').src = CONFIG.fotoPerfil;
+            document.getElementById('el-prop-foto').src = CONFIG.imovelFoto;
+            document.getElementById('link-whatsapp').href = `https://wa.me/${CONFIG.whatsapp}?text=Olá Dr. Ademir, gostaria de agendar uma avaliação.`;
+            document.getElementById('link-maps').href = CONFIG.maps;
+            document.getElementById('link-email').href = `mailto:${CONFIG.email}`;
+            document.getElementById('link-web').href = CONFIG.site;
+            document.getElementById('link-instagram').href = CONFIG.instagram;
+            document.getElementById('link-facebook').href = CONFIG.facebook;
+
+            document.getElementById('saveContact').addEventListener('click', function() {
+                const vcard = "BEGIN:VCARD\nVERSION:3.0\nFN:" + CONFIG.nome + "\nORG:" + CONFIG.empresa + "\nTEL;TYPE=CELL:" + CONFIG.whatsapp + "\nEMAIL:" + CONFIG.email + "\nURL:" + CONFIG.site + "\nEND:VCARD";
+                const blob = new Blob([vcard], { type: "text/vcard" });
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'DrAdemirGuedesJr.vcf';
+                a.click();
+            });
+        });
+    </script>
+</body>
+</html>
